@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reversi 4x4</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<main>
+
+<header>
+  <h1>Reversi / Othello</h1>
+  <p class="sub">Jugador X contra IA aleatoria O</p>
+</header>
+
+<section class="panel">
+
+  <div class="scores">
+    <div class="score">
+      <span><i class="dot X"></i>Jugador X</span>
+      <strong id="scoreX">2</strong>
+    </div>
+
+    <div class="score">
+      <span><i class="dot O"></i>IA O</span>
+      <strong id="scoreO">2</strong>
+    </div>
+  </div>
+
+  <div id="board" class="board"></div>
+
+  <p id="status" class="status" aria-live="polite">
+    Tu turno. Coloca una X en una casilla resaltada.
+  </p>
+
+  <div class="actions">
+    <button class="action primary" id="reset">
+      Nueva partida
+    </button>
+
+    <button class="action" id="showHints">
+      Ocultar jugadas válidas
+    </button>
+  </div>
+
+  <p class="note">
+    Las casillas con un punto verde claro son jugadas legales.
+  </p>
+
+</section>
+
+<aside class="panel">
+
+  <h2>Reglas del juego</h2>
+
+  <ul>
+    <li>Tablero de 4 × 4.</li>
+    <li>Una jugada debe capturar al menos una ficha rival.</li>
+    <li>Se capturan fichas en cualquiera de las ocho direcciones.</li>
+    <li>Si un jugador no tiene movimientos, pasa automáticamente.</li>
+    <li>La partida termina cuando ninguno puede jugar.</li>
+    <li>Gana quien tenga más fichas.</li>
+  </ul>
+
+  <p class="note">
+    Esta versión utiliza un agente aleatorio.
+    Minimax y alfa-beta se incorporarán posteriormente.
+  </p>
+
+</aside>
+
+</main>
+
+<script src="app.js"></script>
+
+</body>
+</html>
