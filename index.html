@@ -1,81 +1,146 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reversi 4x4</title>
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reversi 4x4</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
+  <main class="layout">
+    <section class="board-stage" aria-label="Tablero de Reversi">
+      <div class="player-bar" id="turnBarO">
+        <div class="player-info">
+          <div class="avatar avatar-ai" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+              <path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2c-4.14 0-7.5 2.02-7.5 4.5V20h15v-1.5c0-2.48-3.36-4.5-7.5-4.5Z"/>
+            </svg>
+          </div>
+          <div class="player-meta">
+            <span class="player-name"><i class="dot O" aria-hidden="true"></i>IA O</span>
+            <span class="player-tag">Aleatoria</span>
+          </div>
+        </div>
 
-<main>
+        <div class="bar-right">
+          <div class="score-pill" id="pillO" title="Fichas de IA O en el tablero">
+            <span class="pill-label">Fichas</span>
+            <strong id="scoreO">2</strong>
+          </div>
+          <button
+            type="button"
+            class="help-btn"
+            id="helpBtn"
+            aria-label="Ver instrucciones y reglas del juego"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="rulesModal"
+            title="Instrucciones y reglas"
+          >?</button>
+        </div>
+      </div>
 
-<header>
-  <h1>Reversi / Othello</h1>
-  <p class="sub">Jugador X contra IA aleatoria O</p>
-</header>
+      <div id="board" class="board" role="grid" aria-label="Tablero Reversi 4 por 4"></div>
 
-<section class="panel">
+      <div class="player-bar active" id="turnBarX">
+        <div class="player-info">
+          <div class="avatar avatar-human" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+              <path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2c-4.14 0-7.5 2.02-7.5 4.5V20h15v-1.5c0-2.48-3.36-4.5-7.5-4.5Z"/>
+            </svg>
+          </div>
+          <div class="player-meta">
+            <span class="player-name"><i class="dot X" aria-hidden="true"></i>Jugador X</span>
+            <span class="player-tag">Tú</span>
+          </div>
+        </div>
 
-  <div class="scores">
-    <div class="score">
-      <span><i class="dot X"></i>Jugador X</span>
-      <strong id="scoreX">2</strong>
-    </div>
+        <div class="bar-right">
+          <div class="score-pill active" id="pillX" title="Tus fichas en el tablero">
+            <span class="pill-label">Fichas</span>
+            <strong id="scoreX">2</strong>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <div class="score">
-      <span><i class="dot O"></i>IA O</span>
-      <strong id="scoreO">2</strong>
+    <aside class="sidebar" aria-label="Panel de control y marcador">
+      <div class="sidebar-header">
+        <div>
+          <h1>Reversi / Othello</h1>
+          <p class="sub">Tablero 4×4 · Jugador X vs IA O</p>
+        </div>
+      </div>
+
+      <div class="sidebar-body">
+        <section class="wins-panel" aria-label="Contador de partidas ganadas">
+          <div class="wins-header">
+            <span class="wins-title">Partidas ganadas</span>
+            <button type="button" class="reset-wins-btn" id="resetWins" title="Reiniciar contador de victorias">
+              Reiniciar marcador
+            </button>
+          </div>
+
+          <div class="wins-grid">
+            <div class="win-card">
+              <span class="win-label"><i class="dot X" aria-hidden="true"></i>Jugador X</span>
+              <strong class="win-value" id="winsX">0</strong>
+            </div>
+            <div class="win-card">
+              <span class="win-label"><i class="dot O" aria-hidden="true"></i>IA O</span>
+              <strong class="win-value" id="winsO">0</strong>
+            </div>
+          </div>
+        </section>
+
+        <p id="status" class="status" aria-live="polite">
+          Tu turno. Coloca una X en una casilla resaltada.
+        </p>
+
+        <div class="actions">
+          <button type="button" class="action primary" id="reset">
+            Nueva partida
+          </button>
+
+          <button type="button" class="action secondary" id="showHints">
+            Ocultar jugadas válidas
+          </button>
+        </div>
+      </div>
+
+      <footer class="sidebar-footer">
+        <span><strong id="drawsCount">0</strong> EMPATES</span>
+        <span><strong id="gamesCount">0</strong> PARTIDAS</span>
+      </footer>
+    </aside>
+  </main>
+
+  <div id="rulesModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rulesTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="rulesTitle">Reglas del juego</h2>
+        <button type="button" class="modal-close" id="closeRulesBtn" aria-label="Cerrar instrucciones">×</button>
+      </div>
+      <div class="modal-body">
+        <ul class="rules-list">
+          <li>Tablero de 4 × 4.</li>
+          <li>Una jugada debe capturar al menos una ficha rival.</li>
+          <li>Se capturan fichas en cualquiera de las ocho direcciones.</li>
+          <li>Si un jugador no tiene movimientos, pasa automáticamente.</li>
+          <li>La partida termina cuando ninguno puede jugar.</li>
+          <li>Gana quien tenga más fichas.</li>
+        </ul>
+        <p class="modal-note">
+          Las casillas con un punto muestran las jugadas legales disponibles.
+          Esta versión utiliza un agente aleatorio; minimax y alfa-beta se incorporarán posteriormente.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="action primary modal-ok-btn" id="okRulesBtn">Entendido</button>
+      </div>
     </div>
   </div>
 
-  <div id="board" class="board"></div>
-
-  <p id="status" class="status" aria-live="polite">
-    Tu turno. Coloca una X en una casilla resaltada.
-  </p>
-
-  <div class="actions">
-    <button class="action primary" id="reset">
-      Nueva partida
-    </button>
-
-    <button class="action" id="showHints">
-      Ocultar jugadas válidas
-    </button>
-  </div>
-
-  <p class="note">
-    Las casillas con un punto verde claro son jugadas legales.
-  </p>
-
-</section>
-
-<aside class="panel">
-
-  <h2>Reglas del juego</h2>
-
-  <ul>
-    <li>Tablero de 4 × 4.</li>
-    <li>Una jugada debe capturar al menos una ficha rival.</li>
-    <li>Se capturan fichas en cualquiera de las ocho direcciones.</li>
-    <li>Si un jugador no tiene movimientos, pasa automáticamente.</li>
-    <li>La partida termina cuando ninguno puede jugar.</li>
-    <li>Gana quien tenga más fichas.</li>
-  </ul>
-
-  <p class="note">
-    Esta versión utiliza un agente aleatorio.
-    Minimax y alfa-beta se incorporarán posteriormente.
-  </p>
-
-</aside>
-
-</main>
-
-<script src="app.js"></script>
-
+  <script src="app.js"></script>
 </body>
 </html>
