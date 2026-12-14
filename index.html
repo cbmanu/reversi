@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reversi 4x4</title>
+  <title>Reversi 4x4 · Game AI</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="layout">
     <section class="board-stage" aria-label="Tablero de Reversi">
-      <div class="player-bar" id="turnBarO">
+      <div class="player-bar" id="turnBarTop">
         <div class="player-info">
           <div class="avatar avatar-ai" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
@@ -17,15 +17,15 @@
             </svg>
           </div>
           <div class="player-meta">
-            <span class="player-name"><i class="dot O" aria-hidden="true"></i>IA O</span>
-            <span class="player-tag">Aleatoria</span>
+            <span class="player-name"><i class="dot O" id="topDot" aria-hidden="true"></i><span id="topName">IA O</span></span>
+            <span class="player-tag" id="topTag">Aleatoria</span>
           </div>
         </div>
 
         <div class="bar-right">
-          <div class="score-pill" id="pillO" title="Fichas de IA O en el tablero">
+          <div class="score-pill" id="pillTop" title="Fichas de la IA en el tablero">
             <span class="pill-label">Fichas</span>
-            <strong id="scoreO">2</strong>
+            <strong id="scoreTop">2</strong>
           </div>
           <button
             type="button"
@@ -42,7 +42,7 @@
 
       <div id="board" class="board" role="grid" aria-label="Tablero Reversi 4 por 4"></div>
 
-      <div class="player-bar active" id="turnBarX">
+      <div class="player-bar" id="turnBarBottom">
         <div class="player-info">
           <div class="avatar avatar-human" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
@@ -50,30 +50,42 @@
             </svg>
           </div>
           <div class="player-meta">
-            <span class="player-name"><i class="dot X" aria-hidden="true"></i>Jugador X</span>
-            <span class="player-tag">Tú</span>
+            <span class="player-name"><i class="dot X" id="bottomDot" aria-hidden="true"></i><span id="bottomName">Jugador X</span></span>
+            <span class="player-tag" id="bottomTag">Tú</span>
           </div>
         </div>
 
         <div class="bar-right">
-          <div class="score-pill active" id="pillX" title="Tus fichas en el tablero">
+          <div class="score-pill active" id="pillBottom" title="Tus fichas en el tablero">
             <span class="pill-label">Fichas</span>
-            <strong id="scoreX">2</strong>
+            <strong id="scoreBottom">2</strong>
           </div>
         </div>
       </div>
     </section>
 
-    <aside class="sidebar" aria-label="Panel de control y marcador">
-      <div class="sidebar-header">
-        <div>
-          <h1>Reversi / Othello</h1>
-          <p class="sub">Tablero 4×4 · Jugador X vs IA O</p>
-        </div>
+    <aside class="sidebar" aria-label="Panel de control y análisis">
+      <div class="sidebar-tabs" role="tablist" aria-label="Secciones del panel">
+        <button
+          type="button"
+          class="tab-btn active"
+          id="tabPlayBtn"
+          role="tab"
+          aria-selected="true"
+          aria-controls="tabPlayPanel"
+        >Partida</button>
+        <button
+          type="button"
+          class="tab-btn"
+          id="tabToolsBtn"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tabToolsPanel"
+        >Posiciones y Comparar</button>
       </div>
 
-      <div class="sidebar-body">
-        <section class="wins-panel" aria-label="Contador de partidas ganadas">
+      <section id="tabPlayPanel" class="sidebar-body tab-panel" role="tabpanel" aria-labelledby="tabPlayBtn">
+        <div class="wins-panel" aria-label="Contador de partidas ganadas">
           <div class="wins-header">
             <span class="wins-title">Partidas ganadas</span>
             <button type="button" class="reset-wins-btn" id="resetWins" title="Reiniciar contador de victorias">
@@ -83,15 +95,74 @@
 
           <div class="wins-grid">
             <div class="win-card">
-              <span class="win-label"><i class="dot X" aria-hidden="true"></i>Jugador X</span>
+              <span class="win-label"><i class="dot X" aria-hidden="true"></i><span id="winsLabelX">Lado X</span></span>
               <strong class="win-value" id="winsX">0</strong>
             </div>
             <div class="win-card">
-              <span class="win-label"><i class="dot O" aria-hidden="true"></i>IA O</span>
+              <span class="win-label"><i class="dot O" aria-hidden="true"></i><span id="winsLabelO">Lado O</span></span>
               <strong class="win-value" id="winsO">0</strong>
             </div>
           </div>
-        </section>
+        </div>
+
+        <div class="config-panel" aria-label="Configuración de la IA">
+          <div class="field-group">
+            <label for="agentSelect">Agente IA</label>
+            <select id="agentSelect">
+              <option value="random">Aleatorio</option>
+              <option value="minimax">Minimax</option>
+              <option value="alphabeta">Alfa-Beta</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="depthSelect">Profundidad</label>
+            <select id="depthSelect">
+              <option value="2">2 plies</option>
+              <option value="3" selected>3 plies</option>
+              <option value="4">4 plies</option>
+              <option value="6">6 plies</option>
+              <option value="full">Completa</option>
+            </select>
+          </div>
+
+          <div class="field-group field-full">
+            <label for="humanSideSelect">Tu ficha</label>
+            <select id="humanSideSelect">
+              <option value="X" selected>Jugador X (inicia)</option>
+              <option value="O">Jugador O (segundo)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="telemetry-panel" id="telemetryPanel" aria-label="Métricas de la última decisión de la IA">
+          <div class="telemetry-header">
+            <span>Última decisión IA</span>
+            <span class="telemetry-agent" id="metricAgentBadge">Aleatorio</span>
+          </div>
+          <div class="telemetry-grid">
+            <div class="metric-item metric-wide">
+              <span class="metric-label">Jugada</span>
+              <strong class="metric-value" id="metricMove">—</strong>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Valor</span>
+              <strong class="metric-value" id="metricValue">—</strong>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Nodos</span>
+              <strong class="metric-value" id="metricNodes">—</strong>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Tiempo</span>
+              <strong class="metric-value" id="metricTime">—</strong>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Podas</span>
+              <strong class="metric-value" id="metricPrunings">—</strong>
+            </div>
+          </div>
+        </div>
 
         <p id="status" class="status" aria-live="polite">
           Tu turno. Coloca una X en una casilla resaltada.
@@ -105,8 +176,95 @@
           <button type="button" class="action secondary" id="showHints">
             Ocultar jugadas válidas
           </button>
+
+          <button type="button" class="action secondary" id="passTurnBtn" hidden>
+            Pasar turno (obligatorio)
+          </button>
         </div>
-      </div>
+      </section>
+
+      <section id="tabToolsPanel" class="sidebar-body tab-panel" role="tabpanel" aria-labelledby="tabToolsBtn" hidden>
+        <div class="tool-card">
+          <h2 class="card-title">Cargar posición guardada</h2>
+
+          <div class="field-group">
+            <label for="presetSelect">Casos de prueba</label>
+            <select id="presetSelect">
+              <option value="initial">Posición inicial</option>
+              <option value="midGame">Intermedia · Táctica</option>
+              <option value="forcedPass">Caso límite · Pase obligatorio</option>
+              <option value="earlyEndWithHoles">Terminal · Sin jugadas con huecos</option>
+              <option value="terminalWin">Terminal · Tablero lleno (Gana X)</option>
+              <option value="drawPos">Terminal · Empate (7 a 7)</option>
+            </select>
+          </div>
+
+          <button type="button" class="action secondary" id="loadPresetBtn">
+            Cargar caso seleccionado
+          </button>
+
+          <div class="json-actions">
+            <input type="file" id="jsonFileInput" accept=".json,application/json" hidden>
+            <button type="button" class="action secondary" id="uploadJsonBtn">
+              Importar archivo JSON
+            </button>
+            <button type="button" class="action secondary" id="exportJsonBtn">
+              Descargar posición JSON
+            </button>
+          </div>
+
+          <p class="tool-status" id="loaderStatus" aria-live="polite">
+            Selecciona un caso o importa un archivo .json con <code>board</code> (4×4) y <code>turn</code>.
+          </p>
+        </div>
+
+        <div class="tool-card">
+          <h2 class="card-title">Comparar Minimax vs. Alfa-Beta</h2>
+
+          <div class="field-group">
+            <label for="compareDepthSelect">Profundidad de comparación</label>
+            <select id="compareDepthSelect">
+              <option value="2">2 plies</option>
+              <option value="3" selected>3 plies</option>
+              <option value="4">4 plies</option>
+              <option value="6">6 plies</option>
+              <option value="full">Completa</option>
+            </select>
+          </div>
+
+          <button type="button" class="action primary" id="compareBtn">
+            Comparar en posición actual
+          </button>
+
+          <button type="button" class="action secondary" id="continueFromPosBtn">
+            Jugar desde esta posición
+          </button>
+
+          <div class="compare-results" id="compareResults" hidden>
+            <div class="compare-grid">
+              <div class="compare-col">
+                <h3>Minimax</h3>
+                <p>Jugada: <strong id="cmpMmMove">—</strong></p>
+                <p>Valor: <strong id="cmpMmValue">—</strong></p>
+                <p>Nodos: <strong id="cmpMmNodes">—</strong></p>
+                <p>Tiempo: <strong id="cmpMmTime">—</strong></p>
+                <p>Podas: <strong id="cmpMmPrunings">0</strong></p>
+              </div>
+              <div class="compare-col">
+                <h3>Alfa-Beta</h3>
+                <p>Jugada: <strong id="cmpAbMove">—</strong></p>
+                <p>Valor: <strong id="cmpAbValue">—</strong></p>
+                <p>Nodos: <strong id="cmpAbNodes">—</strong></p>
+                <p>Tiempo: <strong id="cmpAbTime">—</strong></p>
+                <p>Podas: <strong id="cmpAbPrunings">—</strong></p>
+              </div>
+            </div>
+            <div class="reduction-badge" id="cmpReduction">Reducción de nodos: —</div>
+          </div>
+
+          <p class="tool-status" id="compareStatus" aria-live="polite"></p>
+        </div>
+      </section>
 
       <footer class="sidebar-footer">
         <span><strong id="drawsCount">0</strong> EMPATES</span>
@@ -123,16 +281,16 @@
       </div>
       <div class="modal-body">
         <ul class="rules-list">
-          <li>Tablero de 4 × 4.</li>
-          <li>Una jugada debe capturar al menos una ficha rival.</li>
+          <li>Tablero de 4 × 4. X inicia en (2,3) y (3,2); O en (2,2) y (3,3).</li>
+          <li>Una jugada coloca una ficha en vacío y encierra al menos una rival.</li>
           <li>Se capturan fichas en cualquiera de las ocho direcciones.</li>
           <li>Si un jugador no tiene movimientos, pasa automáticamente.</li>
-          <li>La partida termina cuando ninguno puede jugar.</li>
-          <li>Gana quien tenga más fichas.</li>
+          <li>La partida termina cuando se llena o ninguno puede jugar.</li>
+          <li>Gana quien tenga más fichas; igualdad es empate.</li>
         </ul>
         <p class="modal-note">
           Las casillas con un punto muestran las jugadas legales disponibles.
-          Esta versión utiliza un agente aleatorio; minimax y alfa-beta se incorporarán posteriormente.
+          Usa las pestañas del panel para cambiar de agente, profundidad, cargar posiciones JSON o comparar Minimax y Alfa-Beta.
         </p>
       </div>
       <div class="modal-footer">
