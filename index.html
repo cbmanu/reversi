@@ -219,6 +219,26 @@
         </div>
 
         <div class="tool-card">
+          <h2 class="card-title">Búsqueda en anchura (BFS)</h2>
+          <p class="tool-status">Analiza la posición intermedia predefinida hasta profundidad 2.</p>
+          <button type="button" class="action secondary" id="bfsMidGameBtn">
+            Analizar posición intermedia con BFS
+          </button>
+          <div class="compare-results" id="bfsResults" hidden>
+            <div class="compare-col">
+              <h3>Resultado BFS</h3>
+              <p><span>Jugada</span><strong id="bfsMove">—</strong></p>
+              <p><span>Valor</span><strong id="bfsValue">—</strong></p>
+              <p><span>Nodos totales</span><strong id="bfsNodes">—</strong></p>
+              <p><span>Nodos por nivel</span><strong id="bfsLevels">—</strong></p>
+              <p><span>Profundidad máxima</span><strong id="bfsMaxDepth">—</strong></p>
+              <p><span>Tiempo</span><strong id="bfsTime">—</strong></p>
+            </div>
+          </div>
+          <p class="tool-status" id="bfsStatus" aria-live="polite"></p>
+        </div>
+
+        <div class="tool-card">
           <h2 class="card-title">Comparar Minimax vs. Alfa-Beta</h2>
 
           <div class="field-group">

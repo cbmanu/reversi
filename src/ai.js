@@ -200,18 +200,97 @@
     return decide(state, options, true);
   }
 
+  function breadthFirstAgent(state, options) {
+    const t0 = nowMs();
+    const rules = resolveRules(options);
+    const depthLimit = resolveDepth(options);
+    const root = {
+      board: state.board,
+      turn: state.turn,
+      passCount: state.passCount || 0
+    };
+    const nodes = [{
+      state: root,
+      depth: 0,
+      action: null,
+      children: [],
+      value: null
+    }];
+    const nodesByLevel = [1];
+
+    for (let cursor = 0; cursor < nodes.length; cursor++) {
+      const node = nodes[cursor];
+      const terminal = rules.isGameOver(node.state.board);
+      if (node.depth >= depthLimit || terminal) {
+        node.value = terminal
+          ? terminalValue(node.state.board, rules)
+          : evaluate(node.state.board, rules);
+        continue;
+      }
+
+      const actions = orderedActions(node.state, rules);
+      for (const action of actions) {
+        const child = {
+          state: applyAction(node.state, action, rules),
+          depth: node.depth + 1,
+          action: node.depth === 0 ? action : null,
+          children: [],
+          value: null
+        };
+        node.children.push(child);
+        nodes.push(child);
+        nodesByLevel[child.depth] = (nodesByLevel[child.depth] || 0) + 1;
+      }
+    }
+
+    for (let index = nodes.length - 1; index >= 0; index--) {
+      const node = nodes[index];
+      if (node.children.length === 0) continue;
+
+      const maximizing = isMaximizing(node.state.turn);
+      node.value = node.children.reduce((best, child) => (
+        maximizing
+          ? Math.max(best, child.value)
+          : Math.min(best, child.value)
+      ), maximizing ? -Infinity : Infinity);
+    }
+
+    const maximizing = isMaximizing(root.turn);
+    let bestChild = null;
+    for (const child of nodes[0].children) {
+      if (
+        !bestChild ||
+        (maximizing ? child.value > bestChild.value : child.value < bestChild.value)
+      ) {
+        bestChild = child;
+      }
+    }
+
+    return {
+      action: bestChild ? bestChild.action : { type: "PASS" },
+      value: nodes[0].value,
+      nodes: nodes.length,
+      nodesByLevel,
+      maxDepth: nodesByLevel.length - 1,
+      prunings: 0,
+      timeMs: nowMs() - t0
+    };
+  }
+
   function register() {
     if (typeof global.registerReversiAgent === "function") {
       global.registerReversiAgent("minimax", minimaxAgent);
       global.registerReversiAgent("alphabeta", alphabetaAgent);
+      global.registerReversiAgent("bfs", breadthFirstAgent);
       return;
     }
     global.ReversiAgents = global.ReversiAgents || {};
     global.ReversiAgents.minimax = minimaxAgent;
     global.ReversiAgents.alphabeta = alphabetaAgent;
+    global.ReversiAgents.bfs = breadthFirstAgent;
   }
 
   register();
 
-  Object.assign(AI, { minimaxAgent, alphabetaAgent });
+  Object.assign(AI, { minimaxAgent, alphabetaAgent, breadthFirstAgent });
 })(typeof window !== "undefined" ? window : globalThis);

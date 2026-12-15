@@ -143,6 +143,15 @@ const metricValueEl = document.getElementById("metricValue");
 const metricNodesEl = document.getElementById("metricNodes");
 const metricTimeEl = document.getElementById("metricTime");
 const metricPruningsEl = document.getElementById("metricPrunings");
+const bfsMidGameBtn = document.getElementById("bfsMidGameBtn");
+const bfsResultsEl = document.getElementById("bfsResults");
+const bfsStatusEl = document.getElementById("bfsStatus");
+const bfsMoveEl = document.getElementById("bfsMove");
+const bfsValueEl = document.getElementById("bfsValue");
+const bfsNodesEl = document.getElementById("bfsNodes");
+const bfsLevelsEl = document.getElementById("bfsLevels");
+const bfsMaxDepthEl = document.getElementById("bfsMaxDepth");
+const bfsTimeEl = document.getElementById("bfsTime");
 
 const showHintsBtn = document.getElementById("showHints");
 const resetBtn = document.getElementById("reset");
@@ -419,6 +428,8 @@ function invokeAgent(agentId, state, depthCfg) {
     value: raw.value !== undefined ? raw.value : null,
     nodes: Number.isFinite(raw.nodes) ? raw.nodes : 1,
     prunings: Number.isFinite(raw.prunings) ? raw.prunings : 0,
+    nodesByLevel: Array.isArray(raw.nodesByLevel) ? raw.nodesByLevel.slice() : null,
+    maxDepth: Number.isFinite(raw.maxDepth) ? raw.maxDepth : null,
     timeMs: Number.isFinite(raw.timeMs) ? raw.timeMs : elapsed
   };
 }
@@ -886,6 +897,36 @@ function exportCurrentPosition() {
   setLoaderStatus("Posición actual exportada como reversi-position.json.", "is-ok");
 }
 
+function runMidGameBFS() {
+  const state = {
+    board: cloneBoard(PRESET_POSITIONS.midGame.board),
+    turn: PRESET_POSITIONS.midGame.turn,
+    passCount: PRESET_POSITIONS.midGame.passCount
+  };
+  const result = invokeAgent("bfs", state, { depth: 2, fullSearch: false });
+
+  if (result.missing || result.invalid) {
+    bfsResultsEl.hidden = true;
+    bfsStatusEl.textContent = result.missing
+      ? "El agente BFS no está disponible."
+      : "BFS devolvió una jugada inválida para esta posición.";
+    bfsStatusEl.className = "tool-status is-error";
+    return;
+  }
+
+  bfsMoveEl.textContent = formatMove(result.action);
+  bfsValueEl.textContent = formatValue(result.value);
+  bfsNodesEl.textContent = String(result.nodes);
+  bfsLevelsEl.textContent = result.nodesByLevel
+    ? result.nodesByLevel.map((count, level) => `Nivel ${level}: ${count}`).join(" · ")
+    : "No disponibles";
+  bfsMaxDepthEl.textContent = result.maxDepth === null ? "No disponible" : String(result.maxDepth);
+  bfsTimeEl.textContent = `${result.timeMs.toFixed(2)} ms`;
+  bfsResultsEl.hidden = false;
+  bfsStatusEl.textContent = "Análisis BFS completado para la posición intermedia (profundidad 2).";
+  bfsStatusEl.className = "tool-status is-ok";
+}
+
 function fillCompareColumn(prefix, res) {
   const moveEl = prefix === "Mm" ? cmpMmMoveEl : cmpAbMoveEl;
   const valEl = prefix === "Mm" ? cmpMmValueEl : cmpAbValueEl;
@@ -1057,6 +1098,8 @@ loadPresetBtn.addEventListener("click", () => {
     loadPosition(preset);
   }
 });
+
+bfsMidGameBtn.addEventListener("click", runMidGameBFS);
 
 uploadJsonBtn.addEventListener("click", () => {
   jsonFileInput.value = "";
