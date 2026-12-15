@@ -970,11 +970,9 @@ function exportCurrentPosition() {
 }
 
 function runMidGameBFS() {
-  const state = {
-    board: cloneBoard(PRESET_POSITIONS.midGame.board),
-    turn: PRESET_POSITIONS.midGame.turn,
-    passCount: PRESET_POSITIONS.midGame.passCount
-  };
+  presetSelectEl.value = "midGame";
+  loadPosition(PRESET_POSITIONS.midGame);
+  const state = createStateSnapshot();
   const result = invokeAgent("bfs", state, { depth: 2, fullSearch: false });
 
   if (result.missing || result.invalid) {
