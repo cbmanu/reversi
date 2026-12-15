@@ -19,6 +19,16 @@ const AGENT_LABELS = {
   alphabeta: "Alfa-Beta"
 };
 
+const DISC_ASSETS = {
+  X: "assets/ficha-negra.png",
+  O: "assets/ficha-blanca.png"
+};
+
+const SIDE_TITLES = {
+  X: "Perrito X",
+  O: "Gatito O"
+};
+
 const PRESET_POSITIONS = {
   initial: {
     name: "Posición inicial",
@@ -116,16 +126,23 @@ let stats = loadStats();
 // Elementos del DOM
 const boardEl = document.getElementById("board");
 const statusEl = document.getElementById("status");
-const topDotEl = document.getElementById("topDot");
+const topDiscImgEl = document.getElementById("topDiscImg");
 const topNameEl = document.getElementById("topName");
 const topTagEl = document.getElementById("topTag");
+const topTurnBadgeEl = document.getElementById("topTurnBadge");
 const scoreTopEl = document.getElementById("scoreTop");
 const pillTopEl = document.getElementById("pillTop");
-const bottomDotEl = document.getElementById("bottomDot");
+const bottomDiscImgEl = document.getElementById("bottomDiscImg");
 const bottomNameEl = document.getElementById("bottomName");
 const bottomTagEl = document.getElementById("bottomTag");
+const bottomTurnBadgeEl = document.getElementById("bottomTurnBadge");
 const scoreBottomEl = document.getElementById("scoreBottom");
 const pillBottomEl = document.getElementById("pillBottom");
+
+const marcadorScreenXEl = document.getElementById("marcadorScreenX");
+const marcadorScreenOEl = document.getElementById("marcadorScreenO");
+const marcadorDigitsXEl = document.getElementById("marcadorDigitsX");
+const marcadorDigitsOEl = document.getElementById("marcadorDigitsO");
 
 const winsLabelXEl = document.getElementById("winsLabelX");
 const winsLabelOEl = document.getElementById("winsLabelO");
@@ -174,6 +191,17 @@ const compareDepthSelectEl = document.getElementById("compareDepthSelect");
 const compareBtn = document.getElementById("compareBtn");
 const continueFromPosBtn = document.getElementById("continueFromPosBtn");
 const compareResultsEl = document.getElementById("compareResults");
+const cmpHumanTitleEl = document.getElementById("cmpHumanTitle");
+const cmpHumanMoveEl = document.getElementById("cmpHumanMove");
+const cmpHumanFlipsEl = document.getElementById("cmpHumanFlips");
+const cmpHumanValueEl = document.getElementById("cmpHumanValue");
+const cmpHumanNoteEl = document.getElementById("cmpHumanNote");
+const cmpAiTitleEl = document.getElementById("cmpAiTitle");
+const cmpAiMoveEl = document.getElementById("cmpAiMove");
+const cmpAiFlipsEl = document.getElementById("cmpAiFlips");
+const cmpAiValueEl = document.getElementById("cmpAiValue");
+const cmpAiNoteEl = document.getElementById("cmpAiNote");
+const cmpAdvantageBadgeEl = document.getElementById("cmpAdvantageBadge");
 const cmpMmMoveEl = document.getElementById("cmpMmMove");
 const cmpMmValueEl = document.getElementById("cmpMmValue");
 const cmpMmNodesEl = document.getElementById("cmpMmNodes");
@@ -225,8 +253,8 @@ function renderStats() {
   winsOEl.textContent = stats.O;
   drawsCountEl.textContent = stats.draws;
   gamesCountEl.textContent = stats.X + stats.O + stats.draws;
-  winsLabelXEl.textContent = humanSide === "X" ? "X (Tú)" : "X (IA)";
-  winsLabelOEl.textContent = humanSide === "O" ? "O (Tú)" : "O (IA)";
+  winsLabelXEl.textContent = humanSide === "X" ? "Perrito X (Tú)" : "Perrito X (IA)";
+  winsLabelOEl.textContent = humanSide === "O" ? "Gatito O (Tú)" : "Gatito O (IA)";
 }
 
 
@@ -510,33 +538,75 @@ function finishIfNeeded() {
   return true;
 }
 
+function renderDigitSprites(container, value) {
+  if (!container) return;
+  container.innerHTML = "";
+  const str = String(Math.max(0, Number(value) || 0));
+  container.setAttribute("aria-label", str);
+  for (const ch of str) {
+    const img = document.createElement("img");
+    img.className = "digit-sprite";
+    img.src = `assets/digits/${ch}.png`;
+    img.alt = ch;
+    img.draggable = false;
+    container.appendChild(img);
+  }
+}
+
 function updatePlayerBars(counts) {
   const aiSide = getAISide();
   const agentName = AGENT_LABELS[agentSelectEl.value] || "IA";
 
-  topDotEl.className = `dot ${aiSide}`;
-  topNameEl.textContent = `IA ${aiSide}`;
-  topTagEl.textContent = agentName;
+  topDiscImgEl.src = DISC_ASSETS[aiSide];
+  topNameEl.textContent = SIDE_TITLES[aiSide];
+  topTagEl.textContent = `IA · ${agentName}`;
   scoreTopEl.textContent = counts[aiSide];
 
-  bottomDotEl.className = `dot ${humanSide}`;
-  bottomNameEl.textContent = `Jugador ${humanSide}`;
+  bottomDiscImgEl.src = DISC_ASSETS[humanSide];
+  bottomNameEl.textContent = SIDE_TITLES[humanSide];
   bottomTagEl.textContent = "Tú";
   scoreBottomEl.textContent = counts[humanSide];
 
+  renderDigitSprites(marcadorDigitsXEl, counts.X);
+  renderDigitSprites(marcadorDigitsOEl, counts.O);
+
   pillTopEl.classList.remove("active", "winner");
   pillBottomEl.classList.remove("active", "winner");
+  marcadorScreenXEl.classList.remove("active", "winner");
+  marcadorScreenOEl.classList.remove("active", "winner");
 
   if (gameOver) {
-    if (counts[aiSide] > counts[humanSide]) pillTopEl.classList.add("winner");
-    if (counts[humanSide] > counts[aiSide]) pillBottomEl.classList.add("winner");
+    if (counts[aiSide] > counts[humanSide]) {
+      pillTopEl.classList.add("winner");
+      topTurnBadgeEl.textContent = "Ganador";
+      bottomTurnBadgeEl.textContent = "Fin";
+    } else if (counts[humanSide] > counts[aiSide]) {
+      pillBottomEl.classList.add("winner");
+      bottomTurnBadgeEl.textContent = "¡Ganaste!";
+      topTurnBadgeEl.textContent = "Fin";
+    } else {
+      topTurnBadgeEl.textContent = "Empate";
+      bottomTurnBadgeEl.textContent = "Empate";
+    }
+    if (counts.X > counts.O) marcadorScreenXEl.classList.add("winner");
+    if (counts.O > counts.X) marcadorScreenOEl.classList.add("winner");
     return;
   }
 
   if (currentPlayer === aiSide) {
     pillTopEl.classList.add("active");
+    topTurnBadgeEl.textContent = busy ? "Pensando..." : "Su turno";
+    bottomTurnBadgeEl.textContent = "Esperando";
   } else {
     pillBottomEl.classList.add("active");
+    bottomTurnBadgeEl.textContent = "¡Tu turno!";
+    topTurnBadgeEl.textContent = "Esperando";
+  }
+
+  if (currentPlayer === "X") {
+    marcadorScreenXEl.classList.add("active");
+  } else {
+    marcadorScreenOEl.classList.add("active");
   }
 }
 
@@ -552,13 +622,12 @@ function render() {
   for (let r = 0; r < SIZE; r++) {
     for (let c = 0; c < SIZE; c++) {
       const cell = document.createElement("button");
-      const squareTone = (r + c) % 2 === 0 ? "light" : "dark";
       const isLastMove = lastMove && lastMove.row === r && lastMove.col === c;
       const coordName = `${String.fromCharCode(97 + c)}${SIZE - r}`;
       const value = board[r][c];
       const isLegal = legalSet.has(`${r},${c}`);
 
-      cell.className = `cell ${squareTone}${isLastMove ? " last-move" : ""}`;
+      cell.className = `cell${isLastMove ? " last-move" : ""}`;
       cell.type = "button";
       cell.setAttribute("role", "gridcell");
 
@@ -579,10 +648,13 @@ function render() {
       }
 
       if (value) {
-        const disc = document.createElement("span");
-        disc.className = `disc ${value}`;
-        cell.appendChild(disc);
-        cell.setAttribute("aria-label", `Casilla ${coordName}, ficha ${value}`);
+        const discImg = document.createElement("img");
+        discImg.className = "disc-img";
+        discImg.src = DISC_ASSETS[value];
+        discImg.alt = `Ficha ${SIDE_TITLES[value]}`;
+        discImg.draggable = false;
+        cell.appendChild(discImg);
+        cell.setAttribute("aria-label", `Casilla ${coordName}, ${SIDE_TITLES[value]}`);
       } else if (showHints && isLegal) {
         const hint = document.createElement("span");
         hint.className = "hint";
@@ -950,6 +1022,133 @@ function fillCompareColumn(prefix, res) {
   prunEl.textContent = String(res.prunings);
 }
 
+function applyActionToState(state, action) {
+  const nextTurn = state.turn === "X" ? "O" : "X";
+  if (!action || action.type === "PASS") {
+    return {
+      board: cloneBoard(state.board),
+      turn: nextTurn,
+      passCount: (state.passCount || 0) + 1
+    };
+  }
+  return {
+    board: applyMove(state.board, state.turn, action),
+    turn: nextTurn,
+    passCount: 0
+  };
+}
+
+function describeFlips(action) {
+  if (!action) return "—";
+  if (action.type === "PASS") return "0 fichas (pase)";
+  const n = Array.isArray(action.flips) ? action.flips.length : 0;
+  return `+${n} ${n === 1 ? "ficha" : "fichas"}`;
+}
+
+function updateAdvantageBadge(value) {
+  cmpAdvantageBadgeEl.className = "advantage-badge";
+  if (value === null || value === undefined || Number.isNaN(value)) {
+    cmpAdvantageBadgeEl.textContent = "Conecta Minimax o Alfa-Beta para evaluar ventaja.";
+    return;
+  }
+  if (value === 0) {
+    cmpAdvantageBadgeEl.textContent = "Posición equilibrada / empate proyectado (0).";
+    return;
+  }
+
+  const favoredSide = value > 0 ? "X" : "O";
+  const favoredName = SIDE_TITLES[favoredSide];
+  const isHumanFavored = favoredSide === humanSide;
+  cmpAdvantageBadgeEl.classList.add(isHumanFavored ? "is-human" : "is-ai");
+
+  const absVal = Math.abs(value);
+  if (absVal >= 100000) {
+    const diff = absVal - 100000;
+    cmpAdvantageBadgeEl.textContent =
+      `Ventaja para ${favoredName} (${isHumanFavored ? "Tú" : "IA"}): victoria forzada por ${diff} ${diff === 1 ? "ficha" : "fichas"}`;
+  } else {
+    cmpAdvantageBadgeEl.textContent =
+      `Ventaja posicional para ${favoredName} (${isHumanFavored ? "Tú" : "IA"} · valor ${formatValue(value)})`;
+  }
+}
+
+function setDuelCol(els, title, moveText, flipsText, valueText, noteText) {
+  els.title.textContent = title;
+  els.move.textContent = moveText;
+  els.flips.textContent = flipsText;
+  els.value.textContent = valueText;
+  els.note.textContent = noteText;
+}
+
+function renderDuelComparison(snapshot, depthCfg) {
+  const aiSide = getAISide();
+  const evalAgentId = typeof agentRegistry.alphabeta === "function"
+    ? "alphabeta"
+    : (typeof agentRegistry.minimax === "function" ? "minimax" : "random");
+
+  const humanEls = {
+    title: cmpHumanTitleEl,
+    move: cmpHumanMoveEl,
+    flips: cmpHumanFlipsEl,
+    value: cmpHumanValueEl,
+    note: cmpHumanNoteEl
+  };
+  const aiEls = {
+    title: cmpAiTitleEl,
+    move: cmpAiMoveEl,
+    flips: cmpAiFlipsEl,
+    value: cmpAiValueEl,
+    note: cmpAiNoteEl
+  };
+
+  const isHumanTurn = snapshot.turn === humanSide;
+  const activeSide = isHumanTurn ? humanSide : aiSide;
+  const otherSide = isHumanTurn ? aiSide : humanSide;
+  const activeEls = isHumanTurn ? humanEls : aiEls;
+  const otherEls = isHumanTurn ? aiEls : humanEls;
+
+  const activeBest = invokeAgent(evalAgentId, snapshot, depthCfg);
+  const afterActive = applyActionToState(snapshot, activeBest.action);
+  const directOther = invokeAgent(evalAgentId, {
+    board: cloneBoard(snapshot.board),
+    turn: otherSide,
+    passCount: 0
+  }, depthCfg);
+
+  setDuelCol(
+    activeEls,
+    `${isHumanTurn ? "Tu mejor jugada" : "Mejor jugada IA"} (${SIDE_TITLES[activeSide]})`,
+    formatMove(activeBest.action),
+    describeFlips(activeBest.action),
+    formatValue(activeBest.value),
+    isHumanTurn ? "Mejor opción disponible en tu turno" : "Mejor opción de la IA en su turno"
+  );
+
+  const otherTitle = `${isHumanTurn ? "Mejor jugada IA" : "Tu mejor jugada"} (${SIDE_TITLES[otherSide]})`;
+  if (isGameOver(afterActive.board)) {
+    setDuelCol(
+      otherEls,
+      otherTitle,
+      "Fin de partida",
+      "—",
+      formatValue(activeBest.value),
+      `Termina la partida · Si jugara ya: ${formatMove(directOther.action)}`
+    );
+  } else {
+    const reply = invokeAgent(evalAgentId, afterActive, depthCfg);
+    setDuelCol(
+      otherEls,
+      otherTitle,
+      formatMove(reply.action),
+      describeFlips(reply.action),
+      formatValue(reply.value),
+      `Tras ${formatMove(activeBest.action)} · Si jugara ya: ${formatMove(directOther.action)}`
+    );
+  }
+
+  updateAdvantageBadge(activeBest.value);
+}
+
 function runAgentComparison() {
   compareStatusEl.className = "tool-status";
 
@@ -966,6 +1165,7 @@ function runAgentComparison() {
   const abRes = invokeAgent("alphabeta", snapshot, depthCfg);
 
   compareResultsEl.hidden = false;
+  renderDuelComparison(snapshot, depthCfg);
   fillCompareColumn("Mm", mmRes);
   fillCompareColumn("Ab", abRes);
 
@@ -991,13 +1191,15 @@ function runAgentComparison() {
     ? ((1 - abRes.nodes / mmRes.nodes) * 100).toFixed(1)
     : "0.0";
 
-  cmpReductionEl.textContent = `Reducción de nodos: ${reduction}% (${mmRes.nodes} → ${abRes.nodes})`;
+  cmpReductionEl.textContent =
+    `Misma jugada óptima (${formatMove(abRes.action)}) · Alfa-Beta ahorró ${reduction}% de nodos (${mmRes.nodes} → ${abRes.nodes})`;
 
   if (mmRes.value !== abRes.value) {
     compareStatusEl.textContent = "Aviso: Minimax y Alfa-Beta devolvieron valores distintos; revisa el orden/desempate.";
     compareStatusEl.className = "tool-status is-error";
   } else {
-    compareStatusEl.textContent = `Comparación completada para turno ${currentPlayer} (igual valor: ${formatValue(mmRes.value)}).`;
+    compareStatusEl.textContent =
+      `Comparación completada en turno ${SIDE_TITLES[currentPlayer]} (valor óptimo compartido: ${formatValue(mmRes.value)}).`;
     compareStatusEl.className = "tool-status is-ok";
   }
 }

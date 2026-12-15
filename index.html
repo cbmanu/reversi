@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reversi 4x4 · Game AI</title>
+  <title>Reversi 4x4 · Perrito vs Gatito</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -11,21 +11,19 @@
     <section class="board-stage" aria-label="Tablero de Reversi">
       <div class="player-bar" id="turnBarTop">
         <div class="player-info">
-          <div class="avatar avatar-ai" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-              <path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2c-4.14 0-7.5 2.02-7.5 4.5V20h15v-1.5c0-2.48-3.36-4.5-7.5-4.5Z"/>
-            </svg>
+          <div class="avatar-disc" aria-hidden="true">
+            <img id="topDiscImg" src="assets/ficha-blanca.png" alt="">
           </div>
           <div class="player-meta">
-            <span class="player-name"><i class="dot O" id="topDot" aria-hidden="true"></i><span id="topName">IA O</span></span>
-            <span class="player-tag" id="topTag">Aleatoria</span>
+            <span class="player-name" id="topName">Gatito O</span>
+            <span class="player-tag" id="topTag">IA · Aleatoria</span>
           </div>
         </div>
 
         <div class="bar-right">
-          <div class="score-pill" id="pillTop" title="Fichas de la IA en el tablero">
-            <span class="pill-label">Fichas</span>
-            <strong id="scoreTop">2</strong>
+          <div class="turn-pill" id="pillTop">
+            <span class="turn-text" id="topTurnBadge">Esperando</span>
+            <strong class="pill-count" id="scoreTop">2</strong>
           </div>
           <button
             type="button"
@@ -40,31 +38,38 @@
         </div>
       </div>
 
-      <div id="board" class="board" role="grid" aria-label="Tablero Reversi 4 por 4"></div>
+      <div class="board-frame">
+        <img
+          class="board-art"
+          src="assets/tablero.png"
+          alt=""
+          aria-hidden="true"
+          draggable="false"
+        >
+        <div id="board" class="board" role="grid" aria-label="Tablero Reversi 4 por 4"></div>
+      </div>
 
       <div class="player-bar" id="turnBarBottom">
         <div class="player-info">
-          <div class="avatar avatar-human" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-              <path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2c-4.14 0-7.5 2.02-7.5 4.5V20h15v-1.5c0-2.48-3.36-4.5-7.5-4.5Z"/>
-            </svg>
+          <div class="avatar-disc" aria-hidden="true">
+            <img id="bottomDiscImg" src="assets/ficha-negra.png" alt="">
           </div>
           <div class="player-meta">
-            <span class="player-name"><i class="dot X" id="bottomDot" aria-hidden="true"></i><span id="bottomName">Jugador X</span></span>
+            <span class="player-name" id="bottomName">Perrito X</span>
             <span class="player-tag" id="bottomTag">Tú</span>
           </div>
         </div>
 
         <div class="bar-right">
-          <div class="score-pill active" id="pillBottom" title="Tus fichas en el tablero">
-            <span class="pill-label">Fichas</span>
-            <strong id="scoreBottom">2</strong>
+          <div class="turn-pill active" id="pillBottom">
+            <span class="turn-text" id="bottomTurnBadge">¡Tu turno!</span>
+            <strong class="pill-count" id="scoreBottom">2</strong>
           </div>
         </div>
       </div>
     </section>
 
-    <aside class="sidebar" aria-label="Panel de control y análisis">
+    <aside class="sidebar" aria-label="Panel de control y marcador">
       <div class="sidebar-tabs" role="tablist" aria-label="Secciones del panel">
         <button
           type="button"
@@ -85,6 +90,23 @@
       </div>
 
       <section id="tabPlayPanel" class="sidebar-body tab-panel" role="tabpanel" aria-labelledby="tabPlayBtn">
+        <div class="scoreboard-hero" aria-label="Marcador de fichas en el tablero">
+          <div class="marcador-stage">
+            <img
+              class="marcador-art"
+              src="assets/marcador.png"
+              alt="Marcador ilustrado Perrito contra Gatito"
+              draggable="false"
+            >
+            <div class="marcador-screen screen-left active" id="marcadorScreenX" title="Fichas de Perrito (X)">
+              <div class="digit-rack" id="marcadorDigitsX" aria-label="2"></div>
+            </div>
+            <div class="marcador-screen screen-right" id="marcadorScreenO" title="Fichas de Gatito (O)">
+              <div class="digit-rack" id="marcadorDigitsO" aria-label="2"></div>
+            </div>
+          </div>
+        </div>
+
         <div class="wins-panel" aria-label="Contador de partidas ganadas">
           <div class="wins-header">
             <span class="wins-title">Partidas ganadas</span>
@@ -94,12 +116,18 @@
           </div>
 
           <div class="wins-grid">
-            <div class="win-card">
-              <span class="win-label"><i class="dot X" aria-hidden="true"></i><span id="winsLabelX">Lado X</span></span>
+            <div class="win-card win-dog">
+              <span class="win-label">
+                <img class="mini-disc-icon" src="assets/ficha-negra.png" alt="">
+                <span id="winsLabelX">Perrito X (Tú)</span>
+              </span>
               <strong class="win-value" id="winsX">0</strong>
             </div>
-            <div class="win-card">
-              <span class="win-label"><i class="dot O" aria-hidden="true"></i><span id="winsLabelO">Lado O</span></span>
+            <div class="win-card win-cat">
+              <span class="win-label">
+                <img class="mini-disc-icon" src="assets/ficha-blanca.png" alt="">
+                <span id="winsLabelO">Gatito O (IA)</span>
+              </span>
               <strong class="win-value" id="winsO">0</strong>
             </div>
           </div>
@@ -129,8 +157,8 @@
           <div class="field-group field-full">
             <label for="humanSideSelect">Tu ficha</label>
             <select id="humanSideSelect">
-              <option value="X" selected>Jugador X (inicia)</option>
-              <option value="O">Jugador O (segundo)</option>
+              <option value="X" selected>Perrito X (inicia)</option>
+              <option value="O">Gatito O (segundo)</option>
             </select>
           </div>
         </div>
@@ -165,7 +193,7 @@
         </div>
 
         <p id="status" class="status" aria-live="polite">
-          Tu turno. Coloca una X en una casilla resaltada.
+          Tu turno. Coloca una ficha en una casilla resaltada.
         </p>
 
         <div class="actions">
@@ -261,25 +289,49 @@
           </button>
 
           <div class="compare-results" id="compareResults" hidden>
-            <div class="compare-grid">
-              <div class="compare-col">
-                <h3>Minimax</h3>
-                <p>Jugada: <strong id="cmpMmMove">—</strong></p>
-                <p>Valor: <strong id="cmpMmValue">—</strong></p>
-                <p>Nodos: <strong id="cmpMmNodes">—</strong></p>
-                <p>Tiempo: <strong id="cmpMmTime">—</strong></p>
-                <p>Podas: <strong id="cmpMmPrunings">0</strong></p>
+            <div class="compare-section">
+              <h3 class="compare-subtitle">Mejor jugada: Tú vs. IA</h3>
+              <div class="compare-grid">
+                <div class="compare-col compare-human">
+                  <h4 id="cmpHumanTitle">Tu mejor jugada</h4>
+                  <p>Jugada: <strong id="cmpHumanMove">—</strong></p>
+                  <p>Voltea: <strong id="cmpHumanFlips">—</strong></p>
+                  <p>Valor: <strong id="cmpHumanValue">—</strong></p>
+                  <span class="compare-note" id="cmpHumanNote">—</span>
+                </div>
+                <div class="compare-col compare-ai">
+                  <h4 id="cmpAiTitle">Mejor jugada IA</h4>
+                  <p>Jugada: <strong id="cmpAiMove">—</strong></p>
+                  <p>Voltea: <strong id="cmpAiFlips">—</strong></p>
+                  <p>Valor: <strong id="cmpAiValue">—</strong></p>
+                  <span class="compare-note" id="cmpAiNote">—</span>
+                </div>
               </div>
-              <div class="compare-col">
-                <h3>Alfa-Beta</h3>
-                <p>Jugada: <strong id="cmpAbMove">—</strong></p>
-                <p>Valor: <strong id="cmpAbValue">—</strong></p>
-                <p>Nodos: <strong id="cmpAbNodes">—</strong></p>
-                <p>Tiempo: <strong id="cmpAbTime">—</strong></p>
-                <p>Podas: <strong id="cmpAbPrunings">—</strong></p>
-              </div>
+              <div class="advantage-badge" id="cmpAdvantageBadge">—</div>
             </div>
-            <div class="reduction-badge" id="cmpReduction">Reducción de nodos: —</div>
+
+            <div class="compare-section">
+              <h3 class="compare-subtitle">Minimax vs. Alfa-Beta (mismo turno)</h3>
+              <div class="compare-grid">
+                <div class="compare-col">
+                  <h4>Minimax</h4>
+                  <p>Jugada: <strong id="cmpMmMove">—</strong></p>
+                  <p>Valor: <strong id="cmpMmValue">—</strong></p>
+                  <p>Nodos: <strong id="cmpMmNodes">—</strong></p>
+                  <p>Tiempo: <strong id="cmpMmTime">—</strong></p>
+                  <p>Podas: <strong id="cmpMmPrunings">0</strong></p>
+                </div>
+                <div class="compare-col">
+                  <h4>Alfa-Beta</h4>
+                  <p>Jugada: <strong id="cmpAbMove">—</strong></p>
+                  <p>Valor: <strong id="cmpAbValue">—</strong></p>
+                  <p>Nodos: <strong id="cmpAbNodes">—</strong></p>
+                  <p>Tiempo: <strong id="cmpAbTime">—</strong></p>
+                  <p>Podas: <strong id="cmpAbPrunings">—</strong></p>
+                </div>
+              </div>
+              <div class="reduction-badge" id="cmpReduction">Reducción de nodos: —</div>
+            </div>
           </div>
 
           <p class="tool-status" id="compareStatus" aria-live="polite"></p>
@@ -301,7 +353,7 @@
       </div>
       <div class="modal-body">
         <ul class="rules-list">
-          <li>Tablero de 4 × 4. X inicia en (2,3) y (3,2); O en (2,2) y (3,3).</li>
+          <li>Tablero de 4 × 4. Perrito (X) inicia en (2,3) y (3,2); Gatito (O) en (2,2) y (3,3).</li>
           <li>Una jugada coloca una ficha en vacío y encierra al menos una rival.</li>
           <li>Se capturan fichas en cualquiera de las ocho direcciones.</li>
           <li>Si un jugador no tiene movimientos, pasa automáticamente.</li>
@@ -309,8 +361,8 @@
           <li>Gana quien tenga más fichas; igualdad es empate.</li>
         </ul>
         <p class="modal-note">
-          Las casillas con un punto muestran las jugadas legales disponibles.
-          Usa las pestañas del panel para cambiar de agente, profundidad, cargar posiciones JSON o comparar Minimax y Alfa-Beta.
+          Las casillas marcadas con un punto muestran tus jugadas legales disponibles.
+          Usa las pestañas del panel para elegir agente, profundidad, cargar posiciones JSON o comparar Minimax y Alfa-Beta.
         </p>
       </div>
       <div class="modal-footer">
