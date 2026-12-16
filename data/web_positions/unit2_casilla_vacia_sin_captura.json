@@ -1,0 +1,31 @@
+{
+  "name": "Caso Unitario 2 · Casilla vacía sin captura (jugada ilegal)",
+  "turn": "X",
+  "passCount": 0,
+  "board": [
+    [
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      null,
+      "O",
+      "X",
+      null
+    ],
+    [
+      null,
+      "X",
+      "O",
+      null
+    ],
+    [
+      null,
+      null,
+      null,
+      null
+    ]
+  ]
+}

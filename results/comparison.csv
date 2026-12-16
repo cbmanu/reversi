@@ -1,0 +1,29 @@
+estado,profundidad,agente,jugada,valor,nodos,podas,tiempo,reduccion_pct,turno,categoria
+pos1_inicial,2,minimax,"b4 (1,2)",-92,17,0,0.0639,0.00,X,inicial_intermedia
+pos1_inicial,2,alphabeta,"b4 (1,2)",-92,15,3,0.0605,11.76,X,inicial_intermedia
+pos1_inicial,3,minimax,"b4 (1,2)",-61,61,0,0.2373,0.00,X,inicial_intermedia
+pos1_inicial,3,alphabeta,"b4 (1,2)",-61,45,6,0.1659,26.23,X,inicial_intermedia
+pos1_inicial,4,minimax,"b4 (1,2)",-77,189,0,1.1855,0.00,X,inicial_intermedia
+pos1_inicial,4,alphabeta,"b4 (1,2)",-77,104,27,0.3653,44.97,X,inicial_intermedia
+pos1_inicial,6,minimax,"b4 (1,2)",-46,1869,0,6.3522,0.00,X,inicial_intermedia
+pos1_inicial,6,alphabeta,"b4 (1,2)",-46,541,163,1.7373,71.05,X,inicial_intermedia
+pos2_tactica,2,minimax,"d4 (1,4)",-46,20,0,0.0574,0.00,X,tactica_victoria_defensa
+pos2_tactica,2,alphabeta,"d4 (1,4)",-46,11,3,0.0251,45.00,X,tactica_victoria_defensa
+pos2_tactica,3,minimax,"d4 (1,4)",16,59,0,0.1677,0.00,X,tactica_victoria_defensa
+pos2_tactica,3,alphabeta,"d4 (1,4)",16,20,5,0.042,66.10,X,tactica_victoria_defensa
+pos2_tactica,4,minimax,"d4 (1,4)",4,182,0,0.4581,0.00,X,tactica_victoria_defensa
+pos2_tactica,4,alphabeta,"d4 (1,4)",4,35,11,0.0694,80.77,X,tactica_victoria_defensa
+pos2_tactica,6,minimax,"d4 (1,4)",-157,904,0,2.1015,0.00,X,tactica_victoria_defensa
+pos2_tactica,6,alphabeta,"d4 (1,4)",-157,107,26,0.465,88.16,X,tactica_victoria_defensa
+pos3_caso_limite_pase,2,minimax,PASS,-193,6,0,0.0371,0.00,X,caso_limite
+pos3_caso_limite_pase,2,alphabeta,PASS,-193,6,0,0.0359,0.00,X,caso_limite
+pos3_caso_limite_pase,3,minimax,PASS,-181,15,0,0.0819,0.00,X,caso_limite
+pos3_caso_limite_pase,3,alphabeta,PASS,-181,13,2,0.0553,13.33,X,caso_limite
+pos3_caso_limite_pase,4,minimax,PASS,-206,44,0,0.1494,0.00,X,caso_limite
+pos3_caso_limite_pase,4,alphabeta,PASS,-206,30,3,0.1392,31.82,X,caso_limite
+pos3_caso_limite_pase,6,minimax,PASS,-233,270,0,0.7899,0.00,X,caso_limite
+pos3_caso_limite_pase,6,alphabeta,PASS,-233,135,23,1.1422,50.00,X,caso_limite
+pos4_terminal,2,minimax,PASS,100002,1,0,0.0022,0.00,X,terminal
+pos4_terminal,2,alphabeta,PASS,100002,1,0,0.0021,0.00,X,terminal
+pos4_terminal,3,minimax,PASS,100002,1,0,0.002,0.00,X,terminal
+pos4_terminal,3,alphabeta,PASS,100002,1,0,0.002,0.00,X,terminal

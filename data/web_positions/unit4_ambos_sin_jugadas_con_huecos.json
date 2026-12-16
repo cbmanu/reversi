@@ -1,0 +1,31 @@
+{
+  "name": "Caso Unitario 4 · Ambos jugadores sin jugadas con huecos",
+  "turn": "O",
+  "passCount": 0,
+  "board": [
+    [
+      "O",
+      "X",
+      "X",
+      "X"
+    ],
+    [
+      null,
+      "X",
+      "X",
+      null
+    ],
+    [
+      "X",
+      "X",
+      "X",
+      null
+    ],
+    [
+      null,
+      null,
+      null,
+      "X"
+    ]
+  ]
+}

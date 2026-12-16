@@ -1,0 +1,25 @@
+estado,limite_profundidad,algoritmo,nodos_nivel_0,nodos_nivel_1,nodos_nivel_2,nodos_nivel_3,nodos_totales,estados_unicos,max_profundidad_alcanzada,jugada,valor
+pos1_inicial,2,BFS (src/ai.js),1,4,12,,17,17,2,"b4 (1,2)",-92
+pos1_inicial,2,DLS (recursivo),1,4,12,,17,17,2,N/A (sin backup MAX/MIN),N/A
+pos1_inicial,2,Minimax,1,4,12,,17,17,2,"b4 (1,2)",-92
+pos1_inicial,2,Alfa-Beta,,,,,15,,2,"b4 (1,2)",-92
+pos1_inicial,3,BFS (src/ai.js),1,4,12,44,61,59,3,"b4 (1,2)",-61
+pos1_inicial,3,DLS (recursivo),1,4,12,44,61,59,3,N/A (sin backup MAX/MIN),N/A
+pos1_inicial,3,Minimax,1,4,12,44,61,59,3,"b4 (1,2)",-61
+pos1_inicial,3,Alfa-Beta,,,,,45,,3,"b4 (1,2)",-61
+pos2_tactica,2,BFS (src/ai.js),1,4,15,,20,20,2,"d4 (1,4)",-46
+pos2_tactica,2,DLS (recursivo),1,4,15,,20,20,2,N/A (sin backup MAX/MIN),N/A
+pos2_tactica,2,Minimax,1,4,15,,20,20,2,"d4 (1,4)",-46
+pos2_tactica,2,Alfa-Beta,,,,,11,,2,"d4 (1,4)",-46
+pos2_tactica,3,BFS (src/ai.js),1,4,15,39,59,57,3,"d4 (1,4)",16
+pos2_tactica,3,DLS (recursivo),1,4,15,39,59,57,3,N/A (sin backup MAX/MIN),N/A
+pos2_tactica,3,Minimax,1,4,15,39,59,57,3,"d4 (1,4)",16
+pos2_tactica,3,Alfa-Beta,,,,,20,,3,"d4 (1,4)",16
+pos3_caso_limite_pase,2,BFS (src/ai.js),1,1,4,,6,6,2,PASS,-193
+pos3_caso_limite_pase,2,DLS (recursivo),1,1,4,,6,6,2,N/A (sin backup MAX/MIN),N/A
+pos3_caso_limite_pase,2,Minimax,1,1,4,,6,6,2,PASS,-193
+pos3_caso_limite_pase,2,Alfa-Beta,,,,,6,,2,PASS,-193
+pos3_caso_limite_pase,3,BFS (src/ai.js),1,1,4,9,15,15,3,PASS,-181
+pos3_caso_limite_pase,3,DLS (recursivo),1,1,4,9,15,15,3,N/A (sin backup MAX/MIN),N/A
+pos3_caso_limite_pase,3,Minimax,1,1,4,9,15,15,3,PASS,-181
+pos3_caso_limite_pase,3,Alfa-Beta,,,,,13,,3,PASS,-181

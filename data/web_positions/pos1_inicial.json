@@ -1,0 +1,31 @@
+{
+  "name": "Posición 1 · Inicial / Apertura (4 fichas)",
+  "turn": "X",
+  "passCount": 0,
+  "board": [
+    [
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      null,
+      "O",
+      "X",
+      null
+    ],
+    [
+      null,
+      "X",
+      "O",
+      null
+    ],
+    [
+      null,
+      null,
+      null,
+      null
+    ]
+  ]
+}
