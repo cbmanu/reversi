@@ -799,6 +799,7 @@ button.action.secondary:active {
   border-color: #8c91d4;
 }
 
+.compare-col h3,
 .compare-col h4 {
   margin: 0 0 5px;
   font-size: 0.82rem;

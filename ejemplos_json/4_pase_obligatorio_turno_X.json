@@ -1,0 +1,11 @@
+{
+  "name": "Ejemplo 4 · Caso límite: Pase obligatorio para X",
+  "turn": "X",
+  "passCount": 0,
+  "board": [
+    ["O", "O", "O", null],
+    [null, "X", "X", null],
+    [null, "X", "X", "X"],
+    [null, null, null, null]
+  ]
+}

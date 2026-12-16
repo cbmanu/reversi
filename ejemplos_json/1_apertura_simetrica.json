@@ -1,0 +1,11 @@
+{
+  "name": "Ejemplo 1 · Apertura inicial (4 fichas)",
+  "turn": "X",
+  "passCount": 0,
+  "board": [
+    [null, null, null, null],
+    [null, "O", "X", null],
+    [null, "X", "O", null],
+    [null, null, null, null]
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Ejemplo 3 · Captura en 3 direcciones (jugar b1)",
+  "turn": "X",
+  "passCount": 0,
+  "board": [
+    [null, "X", "O", null],
+    [null, "O", "X", "X"],
+    ["O", "O", "O", null],
+    [null, null, "O", "X"]
+  ]
+}

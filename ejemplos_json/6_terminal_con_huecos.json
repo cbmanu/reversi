@@ -1,0 +1,11 @@
+{
+  "name": "Ejemplo 6 · Terminal con 6 casillas vacías (sin jugadas)",
+  "turn": "O",
+  "passCount": 0,
+  "board": [
+    ["O", "X", "X", "X"],
+    [null, "X", "X", null],
+    ["X", "X", "X", null],
+    [null, null, null, "X"]
+  ]
+}

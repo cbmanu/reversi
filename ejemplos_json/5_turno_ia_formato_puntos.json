@@ -1,0 +1,10 @@
+{
+  "name": "Ejemplo 5 · Turno de Gatito O (formato con puntos)",
+  "turn": "o",
+  "board": [
+    [".", "X", "O", "."],
+    [".", "O", "X", "."],
+    ["X", "X", "O", "."],
+    [".", ".", ".", "."]
+  ]
+}

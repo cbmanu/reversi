@@ -1,0 +1,11 @@
+{
+  "name": "Ejemplo 2 · Táctica de esquina y efecto horizonte",
+  "turn": "X",
+  "passCount": 0,
+  "board": [
+    ["O", "O", "O", null],
+    ["X", "X", "O", null],
+    [null, "X", "O", null],
+    [null, null, null, null]
+  ]
+}
