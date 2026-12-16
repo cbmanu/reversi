@@ -169,6 +169,15 @@ const bfsNodesEl = document.getElementById("bfsNodes");
 const bfsLevelsEl = document.getElementById("bfsLevels");
 const bfsMaxDepthEl = document.getElementById("bfsMaxDepth");
 const bfsTimeEl = document.getElementById("bfsTime");
+const dlsMidGameBtn = document.getElementById("dlsMidGameBtn");
+const dlsResultsEl = document.getElementById("dlsResults");
+const dlsStatusEl = document.getElementById("dlsStatus");
+const dlsMoveEl = document.getElementById("dlsMove");
+const dlsValueEl = document.getElementById("dlsValue");
+const dlsNodesEl = document.getElementById("dlsNodes");
+const dlsLevelsEl = document.getElementById("dlsLevels");
+const dlsMaxDepthEl = document.getElementById("dlsMaxDepth");
+const dlsTimeEl = document.getElementById("dlsTime");
 
 const showHintsBtn = document.getElementById("showHints");
 const resetBtn = document.getElementById("reset");
@@ -997,6 +1006,34 @@ function runMidGameBFS() {
   bfsStatusEl.className = "tool-status is-ok";
 }
 
+function runMidGameDLS() {
+  presetSelectEl.value = "midGame";
+  loadPosition(PRESET_POSITIONS.midGame);
+  const state = createStateSnapshot();
+  const result = invokeAgent("dls", state, { depth: 2, fullSearch: false });
+
+  if (result.missing || result.invalid) {
+    dlsResultsEl.hidden = true;
+    dlsStatusEl.textContent = result.missing
+      ? "El agente DLS no está disponible."
+      : "DLS devolvió una jugada inválida para esta posición.";
+    dlsStatusEl.className = "tool-status is-error";
+    return;
+  }
+
+  dlsMoveEl.textContent = formatMove(result.action);
+  dlsValueEl.textContent = formatValue(result.value);
+  dlsNodesEl.textContent = String(result.nodes);
+  dlsLevelsEl.textContent = result.nodesByLevel
+    ? result.nodesByLevel.map((count, level) => `Nivel ${level}: ${count}`).join(" · ")
+    : "No disponibles";
+  dlsMaxDepthEl.textContent = result.maxDepth === null ? "No disponible" : String(result.maxDepth);
+  dlsTimeEl.textContent = `${result.timeMs.toFixed(2)} ms`;
+  dlsResultsEl.hidden = false;
+  dlsStatusEl.textContent = "Análisis DLS completado para la posición intermedia (profundidad 2).";
+  dlsStatusEl.className = "tool-status is-ok";
+}
+
 function fillCompareColumn(prefix, res) {
   const moveEl = prefix === "Mm" ? cmpMmMoveEl : cmpAbMoveEl;
   const valEl = prefix === "Mm" ? cmpMmValueEl : cmpAbValueEl;
@@ -1300,6 +1337,7 @@ loadPresetBtn.addEventListener("click", () => {
 });
 
 bfsMidGameBtn.addEventListener("click", runMidGameBFS);
+dlsMidGameBtn.addEventListener("click", runMidGameDLS);
 
 uploadJsonBtn.addEventListener("click", () => {
   jsonFileInput.value = "";

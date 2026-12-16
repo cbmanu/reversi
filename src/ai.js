@@ -277,20 +277,80 @@
     };
   }
 
+  function depthLimitedAgent(state, options) {
+    const t0 = nowMs();
+    const rules = resolveRules(options);
+    const depthLimit = resolveDepth(options);
+    const nodesByLevel = [];
+    let nodes = 0;
+
+    function visit(currentState, depth) {
+      nodes += 1;
+      nodesByLevel[depth] = (nodesByLevel[depth] || 0) + 1;
+
+      const terminal = rules.isGameOver(currentState.board);
+      if (depth >= depthLimit || terminal) {
+        return {
+          value: terminal
+            ? terminalValue(currentState.board, rules)
+            : evaluate(currentState.board, rules),
+          action: null
+        };
+      }
+
+      const actions = orderedActions(currentState, rules);
+      const maximizing = isMaximizing(currentState.turn);
+      let bestValue = maximizing ? -Infinity : Infinity;
+      let bestAction = null;
+
+      for (const action of actions) {
+        const child = applyAction(currentState, action, rules);
+        const result = visit(child, depth + 1);
+        if (
+          bestAction === null ||
+          (maximizing ? result.value > bestValue : result.value < bestValue)
+        ) {
+          bestValue = result.value;
+          bestAction = action;
+        }
+      }
+
+      return { value: bestValue, action: bestAction };
+    }
+
+    const result = visit({
+      board: state.board,
+      turn: state.turn,
+      passCount: state.passCount || 0
+    }, 0);
+
+    return {
+      action: result.action || { type: "PASS" },
+      value: result.value,
+      nodes,
+      nodesByLevel,
+      maxDepth: nodesByLevel.length - 1,
+      prunings: 0,
+      timeMs: nowMs() - t0
+    };
+  }
+
   function register() {
     if (typeof global.registerReversiAgent === "function") {
       global.registerReversiAgent("minimax", minimaxAgent);
       global.registerReversiAgent("alphabeta", alphabetaAgent);
       global.registerReversiAgent("bfs", breadthFirstAgent);
+      global.registerReversiAgent("dls", depthLimitedAgent);
       return;
     }
     global.ReversiAgents = global.ReversiAgents || {};
     global.ReversiAgents.minimax = minimaxAgent;
     global.ReversiAgents.alphabeta = alphabetaAgent;
     global.ReversiAgents.bfs = breadthFirstAgent;
+    global.ReversiAgents.dls = depthLimitedAgent;
   }
 
   register();
 
-  Object.assign(AI, { minimaxAgent, alphabetaAgent, breadthFirstAgent });
+  Object.assign(AI, { minimaxAgent, alphabetaAgent, breadthFirstAgent, depthLimitedAgent });
 })(typeof window !== "undefined" ? window : globalThis);

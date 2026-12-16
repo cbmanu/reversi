@@ -267,6 +267,26 @@
         </div>
 
         <div class="tool-card">
+          <h2 class="card-title">Búsqueda en profundidad limitada (DLS)</h2>
+          <p class="tool-status">Recorre en profundidad la posición intermedia hasta el límite 2.</p>
+          <button type="button" class="action secondary" id="dlsMidGameBtn">
+            Analizar posición intermedia con DLS
+          </button>
+          <div class="compare-results" id="dlsResults" hidden>
+            <div class="compare-col">
+              <h3>Resultado DLS</h3>
+              <p><span>Jugada</span><strong id="dlsMove">—</strong></p>
+              <p><span>Valor</span><strong id="dlsValue">—</strong></p>
+              <p><span>Nodos totales</span><strong id="dlsNodes">—</strong></p>
+              <p><span>Nodos por nivel</span><strong id="dlsLevels">—</strong></p>
+              <p><span>Profundidad máxima</span><strong id="dlsMaxDepth">—</strong></p>
+              <p><span>Tiempo</span><strong id="dlsTime">—</strong></p>
+            </div>
+          </div>
+          <p class="tool-status" id="dlsStatus" aria-live="polite"></p>
+        </div>
+
+        <div class="tool-card">
           <h2 class="card-title">Comparar Minimax vs. Alfa-Beta</h2>
 
           <div class="field-group">
