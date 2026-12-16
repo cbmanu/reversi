@@ -1,0 +1,11 @@
+caso,tipo,alcanzable,turno,esperado,observado,estado_prueba
+pos1_inicial,posicion_inicial_intermedia,SI (0 plies),X,"prof=3 -> jugada=b4 (1,2), valor=-61 (MM==AB)","prof=3 -> jugada=b4 (1,2), valor=-61 (nodos MM=61, AB=45)",PASS
+pos2_tactica,posicion_tactica_victoria_defensa,SI (4 plies),X,"prof=3 -> jugada=d4 (1,4), valor=16 (MM==AB)","prof=3 -> jugada=d4 (1,4), valor=16 (nodos MM=59, AB=20)",PASS
+pos3_caso_limite_pase,posicion_caso_limite,SI (4 plies),X,"prof=3 -> jugada=PASS, valor=-181 (MM==AB)","prof=3 -> jugada=PASS, valor=-181 (nodos MM=15, AB=13)",PASS
+pos4_terminal,posicion_terminal,SI (12 plies),X,"prof=3 -> jugada=PASS, valor=100002 (MM==AB)","prof=3 -> jugada=PASS, valor=100002 (nodos MM=1, AB=1)",PASS
+unit1_capturas_multidireccion,capturas_multiples_direcciones,SI (5 plies),O,3 volteos en 3 direcciones; X:2 O:8,3 volteos en 3 direcciones; X:2 O:8,PASS
+unit2_casilla_vacia_sin_captura,casilla_vacia_sin_captura,SI (0 plies),X,0 volteos y rechazo en 3 casillas vacías sin encierro,0 volteos y rechazo verificado en 3/3 casillas,PASS
+unit3_pase_obligatorio,pase_obligatorio,SI (4 plies),X,"mobX=0, mobO=4, gameOver=false, accion=PASS -> turno O","mobX=0, mobO=4, gameOver=false, accion=PASS -> turno O",PASS
+unit4_ambos_sin_jugadas_con_huecos,ambos_sin_jugadas_con_huecos,SI (7 plies),O,"mobX=0, mobO=0, huecos=6, gameOver=true, ganador=X","mobX=0, mobO=0, huecos=6, gameOver=true, ganador=X (9-1)",PASS
+unit5_empate,empate,SI (10 plies),X,"X=7, O=7, gameOver=true, ganador=DRAW, valor=0","X=7, O=7, gameOver=true, ganador=DRAW, valor=0",PASS
+paridad_reglas_app_vs_engine,reglas_compartidas_web_y_node,SI (62789 estados),X/O,"app.js y src/engine.js generan mismas jugadas, volteos, tableros, conteos y fin de partida",0 diferencias en 62789 estados alcanzables y 80344 jugadas aplicadas,PASS

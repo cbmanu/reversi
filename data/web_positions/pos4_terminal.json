@@ -1,0 +1,31 @@
+{
+  "name": "Posición 4 · Estado terminal: Tablero lleno (victoria de X 9-7)",
+  "turn": "X",
+  "passCount": 0,
+  "board": [
+    [
+      "O",
+      "O",
+      "O",
+      "X"
+    ],
+    [
+      "O",
+      "O",
+      "O",
+      "X"
+    ],
+    [
+      "O",
+      "X",
+      "X",
+      "X"
+    ],
+    [
+      "X",
+      "X",
+      "X",
+      "X"
+    ]
+  ]
+}

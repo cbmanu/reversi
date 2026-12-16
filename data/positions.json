@@ -1,0 +1,367 @@
+{
+  "metadata": {
+    "game": "Reversi / Othello reducido 4x4",
+    "institution": "UNET · Ingeniería en Informática · Introducción a la IA · Equipo 04",
+    "boardSize": 4,
+    "description": "4 posiciones alcanzables identificadas (inicial/intermedia, táctica de victoria/defensa, caso límite y terminal) y 5 casos unitarios específicos alcanzables, con tablero, turno, resultado esperado y resultado observado."
+  },
+  "positions": [
+    {
+      "id": "pos1_inicial",
+      "category": "inicial_intermedia",
+      "name": "Posición 1 · Inicial / Apertura (4 fichas)",
+      "description": "Configuración obligatoria inicial 4x4: X en (2,3) y (3,2); O en (2,2) y (3,3). 4 jugadas óptimas empatadas por simetría para X.",
+      "reachable": true,
+      "pathFromInitial": [],
+      "turn": "X",
+      "passCount": 0,
+      "depths": [2, 3, 4, 6],
+      "board": [
+        [null, null, null, null],
+        [null, "O", "X", null],
+        [null, "X", "O", null],
+        [null, null, null, null]
+      ],
+      "expected": {
+        "bestMoveDepth3": "b4 (1,2)",
+        "valueDepth3": -61,
+        "equalValueMinimaxAlphaBeta": true,
+        "tieNote": "Empate cuádruple entre b4 (1,2), a3 (2,1), d2 (3,4) y c1 (4,3); desempate determinista row-major elige b4 (1,2)."
+      },
+      "observed": {
+        "bestMoveDepth3": "b4 (1,2)",
+        "valueDepth3": -61,
+        "minimaxNodesDepth3": 61,
+        "alphabetaNodesDepth3": 45,
+        "reductionPctDepth3": "26.23"
+      }
+    },
+    {
+      "id": "pos2_tactica",
+      "category": "tactica_victoria_defensa",
+      "name": "Posición 2 · Táctica de victoria/defensa de esquina (8 fichas)",
+      "description": "Posición intermedia alcanzable en 4 plies donde X elige entre asegurar la esquina segura d4 (1,4), la esquina inferior d1 (4,4) o bordes que ceden movilidad a O.",
+      "reachable": true,
+      "pathFromInitial": [
+        "X:b4 (1,2)",
+        "O:a4 (1,1)",
+        "X:a3 (2,1)",
+        "O:c4 (1,3)"
+      ],
+      "turn": "X",
+      "passCount": 0,
+      "depths": [2, 3, 4, 6],
+      "board": [
+        ["O", "O", "O", null],
+        ["X", "X", "O", null],
+        [null, "X", "O", null],
+        [null, null, null, null]
+      ],
+      "expected": {
+        "bestMoveDepth3": "d4 (1,4)",
+        "valueDepth3": 16,
+        "equalValueMinimaxAlphaBeta": true,
+        "tieNote": "d4 (1,4) domina estrictamente a d3, d2 y d1 al capturar esquina permanente y sostener movilidad 3/3."
+      },
+      "observed": {
+        "bestMoveDepth3": "d4 (1,4)",
+        "valueDepth3": 16,
+        "minimaxNodesDepth3": 59,
+        "alphabetaNodesDepth3": 20,
+        "reductionPctDepth3": "66.10"
+      }
+    },
+    {
+      "id": "pos3_caso_limite_pase",
+      "category": "caso_limite",
+      "name": "Posición 3 · Caso límite: Pase obligatorio (turno X)",
+      "description": "Posición alcanzable en 4 plies donde X queda sin capturas legales (movilidad X = 0) mientras O conserva 4 jugadas legales; X debe pasar obligatoriamente (1 ply).",
+      "reachable": true,
+      "pathFromInitial": [
+        "X:b4 (1,2)",
+        "O:c4 (1,3)",
+        "X:d2 (3,4)",
+        "O:a4 (1,1)"
+      ],
+      "turn": "X",
+      "passCount": 0,
+      "depths": [2, 3, 4, 6],
+      "board": [
+        ["O", "O", "O", null],
+        [null, "X", "X", null],
+        [null, "X", "X", "X"],
+        [null, null, null, null]
+      ],
+      "expected": {
+        "bestMoveDepth3": "PASS",
+        "valueDepth3": -181,
+        "equalValueMinimaxAlphaBeta": true,
+        "tieNote": "Única acción legal es PASS (cuenta como 1 ply y transfiere el turno a O)."
+      },
+      "observed": {
+        "bestMoveDepth3": "PASS",
+        "valueDepth3": -181,
+        "minimaxNodesDepth3": 15,
+        "alphabetaNodesDepth3": 13,
+        "reductionPctDepth3": "13.33"
+      }
+    },
+    {
+      "id": "pos4_terminal",
+      "category": "terminal",
+      "name": "Posición 4 · Estado terminal: Tablero lleno (victoria de X 9-7)",
+      "description": "Posición terminal alcanzable en 12 plies con las 16 casillas ocupadas (X = 9, O = 7). Evaluación terminal exacta (+100002) verificada antes del corte por profundidad.",
+      "reachable": true,
+      "pathFromInitial": [
+        "X:b4 (1,2)",
+        "O:a4 (1,1)",
+        "X:a3 (2,1)",
+        "O:c4 (1,3)",
+        "X:d1 (4,4)",
+        "O:c1 (4,3)",
+        "X:d4 (1,4)",
+        "O:b1 (4,2)",
+        "X:a1 (4,1)",
+        "O:d3 (2,4)",
+        "X:d2 (3,4)",
+        "O:a2 (3,1)"
+      ],
+      "turn": "X",
+      "passCount": 0,
+      "depths": [2, 3],
+      "board": [
+        ["O", "O", "O", "X"],
+        ["O", "O", "O", "X"],
+        ["O", "X", "X", "X"],
+        ["X", "X", "X", "X"]
+      ],
+      "expected": {
+        "bestMoveDepth3": "PASS",
+        "valueDepth3": 100002,
+        "equalValueMinimaxAlphaBeta": true,
+        "tieNote": "Estado terminal evaluado en 1 nodo raíz con TERMINAL_BASE + (9 - 7) = 100002."
+      },
+      "observed": {
+        "bestMoveDepth3": "PASS",
+        "valueDepth3": 100002,
+        "minimaxNodesDepth3": 1,
+        "alphabetaNodesDepth3": 1,
+        "reductionPctDepth3": "0.00"
+      }
+    }
+  ],
+  "unitCases": [
+    {
+      "id": "unit1_capturas_multidireccion",
+      "type": "capturas_multiples_direcciones",
+      "name": "Caso Unitario 1 · Capturas en varias direcciones simultáneas",
+      "description": "Estado alcanzable en 5 plies: cuando O coloca en a2 (3,1), encierra y voltea simultáneamente 3 fichas de X en 3 direcciones: vertical superior (-1,0), diagonal superior-derecha (-1,+1) y horizontal derecha (0,+1).",
+      "reachable": true,
+      "pathFromInitial": [
+        "X:b4 (1,2)",
+        "O:a4 (1,1)",
+        "X:a3 (2,1)",
+        "O:c4 (1,3)",
+        "X:d4 (1,4)"
+      ],
+      "turn": "O",
+      "passCount": 0,
+      "board": [
+        ["O", "O", "O", "X"],
+        ["X", "X", "X", null],
+        [null, "X", "O", null],
+        [null, null, null, null]
+      ],
+      "testMove": {
+        "row": 2,
+        "col": 0
+      },
+      "expected": {
+        "isLegal": true,
+        "flipsCount": 3,
+        "directionsCount": 3,
+        "flips": [
+          [1, 0],
+          [1, 1],
+          [2, 1]
+        ],
+        "countsBefore": {
+          "X": 5,
+          "O": 4,
+          "empty": 7
+        },
+        "countsAfter": {
+          "X": 2,
+          "O": 8,
+          "empty": 6
+        }
+      },
+      "observed": {
+        "status": "PASS",
+        "summary": "3 volteos en 3 direcciones; X:2 O:8"
+      }
+    },
+    {
+      "id": "unit2_casilla_vacia_sin_captura",
+      "type": "casilla_vacia_sin_captura",
+      "name": "Caso Unitario 2 · Casilla vacía sin captura (jugada ilegal)",
+      "description": "Verifica sobre el tablero inicial que casillas vacías sin encierro de fichas rivales devuelvan 0 volteos, no aparezcan en jugadas legales y lancen error si se intenta aplicar.",
+      "reachable": true,
+      "pathFromInitial": [],
+      "turn": "X",
+      "passCount": 0,
+      "board": [
+        [null, null, null, null],
+        [null, "O", "X", null],
+        [null, "X", "O", null],
+        [null, null, null, null]
+      ],
+      "testMove": {
+        "row": 0,
+        "col": 2
+      },
+      "additionalProbes": [
+        {
+          "row": 0,
+          "col": 0,
+          "reason": "Esquina a4 (1,1): la diagonal (2,2)=O, (3,3)=O termina en (4,4) vacía; ninguna ficha X cierra la línea"
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "reason": "Casilla c4 (1,3) diagonal a rival (2,2)=O pero sin ficha propia X que cierre en (3,1)"
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "reason": "Casilla d3 (2,4): a la izquierda (2,3)=X es ficha propia; la diagonal (3,3)=O termina en (4,2) vacía sin cierre"
+        }
+      ],
+      "expected": {
+        "isLegal": false,
+        "flipsCount": 0,
+        "probesTested": 3
+      },
+      "observed": {
+        "status": "PASS",
+        "summary": "0 volteos y rechazo verificado en 3/3 casillas"
+      }
+    },
+    {
+      "id": "unit3_pase_obligatorio",
+      "type": "pase_obligatorio",
+      "name": "Caso Unitario 3 · Pase obligatorio",
+      "description": "Estado alcanzable donde X tiene movilidad 0 mientras O dispone de 4 capturas legales; el juego no ha terminado y X está obligado a ejecutar PASS (sumando 1 ply).",
+      "reachable": true,
+      "pathFromInitial": [
+        "X:b4 (1,2)",
+        "O:c4 (1,3)",
+        "X:d2 (3,4)",
+        "O:a4 (1,1)"
+      ],
+      "turn": "X",
+      "passCount": 0,
+      "board": [
+        ["O", "O", "O", null],
+        [null, "X", "X", null],
+        [null, "X", "X", "X"],
+        [null, null, null, null]
+      ],
+      "expected": {
+        "mobilityX": 0,
+        "mobilityO": 4,
+        "isGameOver": false,
+        "forcedAction": "PASS",
+        "nextTurn": "O",
+        "nextPassCount": 1
+      },
+      "observed": {
+        "status": "PASS",
+        "summary": "mobX=0, mobO=4, gameOver=false, accion=PASS -> turno O"
+      }
+    },
+    {
+      "id": "unit4_ambos_sin_jugadas_con_huecos",
+      "type": "ambos_sin_jugadas_con_huecos",
+      "name": "Caso Unitario 4 · Ambos jugadores sin jugadas con huecos",
+      "description": "Estado alcanzable en 7 plies donde restan 6 casillas vacías pero ni X ni O pueden encerrar fichas rivales; la partida termina anticipadamente con victoria de X (9 a 1).",
+      "reachable": true,
+      "pathFromInitial": [
+        "X:b4 (1,2)",
+        "O:c4 (1,3)",
+        "X:d4 (1,4)",
+        "O:a4 (1,1)",
+        "X:a2 (3,1)",
+        "O:PASS",
+        "X:d1 (4,4)"
+      ],
+      "turn": "O",
+      "passCount": 0,
+      "board": [
+        ["O", "X", "X", "X"],
+        [null, "X", "X", null],
+        ["X", "X", "X", null],
+        [null, null, null, "X"]
+      ],
+      "expected": {
+        "mobilityX": 0,
+        "mobilityO": 0,
+        "emptyCells": 6,
+        "isGameOver": true,
+        "counts": {
+          "X": 9,
+          "O": 1,
+          "empty": 6
+        },
+        "winner": "X"
+      },
+      "observed": {
+        "status": "PASS",
+        "summary": "mobX=0, mobO=0, huecos=6, gameOver=true, ganador=X (9-1)"
+      }
+    },
+    {
+      "id": "unit5_empate",
+      "type": "empate",
+      "name": "Caso Unitario 5 · Empate",
+      "description": "Estado terminal alcanzable en 10 plies sin jugadas legales para ningún jugador e igualdad exacta de fichas (7 a 7 con 2 huecos bloqueados); ganador DRAW y valor terminal 0.",
+      "reachable": true,
+      "pathFromInitial": [
+        "X:b4 (1,2)",
+        "O:c4 (1,3)",
+        "X:d1 (4,4)",
+        "O:a4 (1,1)",
+        "X:d4 (1,4)",
+        "O:c1 (4,3)",
+        "X:d2 (3,4)",
+        "O:a1 (4,1)",
+        "X:b1 (4,2)",
+        "O:a3 (2,1)"
+      ],
+      "turn": "X",
+      "passCount": 0,
+      "board": [
+        ["O", "O", "O", "X"],
+        ["O", "O", "O", null],
+        [null, "X", "X", "X"],
+        ["O", "X", "X", "X"]
+      ],
+      "expected": {
+        "mobilityX": 0,
+        "mobilityO": 0,
+        "isGameOver": true,
+        "counts": {
+          "X": 7,
+          "O": 7,
+          "empty": 2
+        },
+        "winner": "DRAW",
+        "terminalValue": 0
+      },
+      "observed": {
+        "status": "PASS",
+        "summary": "X=7, O=7, gameOver=true, ganador=DRAW, valor=0"
+      }
+    }
+  ]
+}
